@@ -5,7 +5,7 @@ import { useAudioEngine } from './hooks/useAudioEngine';
 import { useImagePreloader } from './hooks/useImagePreloader';
 import { getTrackForSlide } from './lib/soundtrack';
 import {
-  INITIAL_STORY_STATE,
+  getInitialStoryStateFromSearch,
   SLIDE_CONFIGS,
   storyReducer,
 } from './lib/storyState';
@@ -27,7 +27,14 @@ import { Slide14LoveNote } from './components/slides/Slide14LoveNote';
 import { Slide15SummaryCards } from './components/slides/Slide15SummaryCards';
 
 export default function App() {
-  const [state, dispatch] = useReducer(storyReducer, INITIAL_STORY_STATE);
+  const [state, dispatch] = useReducer(
+    storyReducer,
+    undefined,
+    () =>
+      getInitialStoryStateFromSearch(
+        typeof window !== 'undefined' ? window.location.search : ''
+      )
+  );
   const [overrideTrackId, setOverrideTrackId] = useState<string | null>(null);
 
   const currentSlide = SLIDE_CONFIGS[state.currentIndex];

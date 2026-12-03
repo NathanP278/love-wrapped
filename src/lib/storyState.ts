@@ -214,6 +214,26 @@ function clampIndex(index: number): number {
   return Math.max(0, Math.min(MAX_INDEX, index));
 }
 
+export function getInitialStoryStateFromSearch(search: string): StoryState {
+  const params = new URLSearchParams(search);
+  const raw = params.get('slide');
+  if (!raw) return INITIAL_STORY_STATE;
+  const parsed = Number.parseInt(raw, 10);
+  if (!Number.isFinite(parsed) || parsed < 1 || parsed > SLIDE_CONFIGS.length) {
+    return INITIAL_STORY_STATE;
+  }
+  const index = parsed - 1;
+  if (index === 0) return INITIAL_STORY_STATE;
+  return {
+    currentIndex: index,
+    hasStarted: true,
+    isManualPaused: true,
+    isHoldPaused: false,
+    isInteractionPaused: false,
+    direction: 1,
+  };
+}
+
 export function isStoryPaused(state: StoryState): boolean {
   return state.isManualPaused || state.isHoldPaused || state.isInteractionPaused;
 }

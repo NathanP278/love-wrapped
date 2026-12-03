@@ -10,6 +10,14 @@ Turn your favorite photos, shared songs, food spots, inside-joke eras, and miles
 
 ---
 
+## Preview
+
+| Launch Opener (2024 Neon) | Peak Month Radial Dial (2023) | Relationship Breakdown (2025 Op-Art) | Collectible Summary Card (2x PNG) |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/01-launch.png" alt="Launch Opener slide" width="195" /> | <img src="docs/screenshots/02-radial-dial.png" alt="Peak Month Radial Dial slide" width="195" /> | <img src="docs/screenshots/03-breakdown.png" alt="Relationship Breakdown dot-bar chart slide" width="195" /> | <img src="docs/screenshots/04-summary-card.png" alt="Collectible Summary Card slide" width="195" /> |
+
+---
+
 ## Highlights
 
 - **Best-of Hybrid Wrapped Aesthetic:** Combines 2024 dark neon 3D depth ribbons, 2023 vibrant solid palettes with a spinning 12-month radial dial, and 2025 high-contrast B&W Op-Art patterns, dot-bar charts, club emblems, and collectible vertical-number summary cards.
@@ -80,8 +88,8 @@ Also update the page `<title>` and OpenGraph tags in [`index.html`](index.html).
 ### 4. Preview, Test & Deploy
 
 ```bash
-npm run dev      # Local mobile/desktop preview
-npm test         # Run 41 unit & integration tests (Vitest)
+npm run dev      # Local mobile/desktop preview (tip: append ?slide=1..15 to jump straight to any slide)
+npm test         # Run 42 unit & integration tests (Vitest)
 npm run build    # Production static bundle in dist/
 ```
 

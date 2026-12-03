@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getElapsedStats } from './timeStats';
 import {
+  getInitialStoryStateFromSearch,
   INITIAL_STORY_STATE,
   SLIDE_CONFIGS,
   isStoryPaused,
@@ -67,6 +68,15 @@ describe('storyReducer and SLIDE_CONFIGS', () => {
     expect(s.currentIndex).toBe(1);
     expect(s.hasStarted).toBe(true);
     expect(isStoryPaused(s)).toBe(false);
+  });
+
+  it('supports ?slide=1..15 deep-linking for slide previewing and ignores invalid values', () => {
+    expect(getInitialStoryStateFromSearch('')).toEqual(INITIAL_STORY_STATE);
+    expect(getInitialStoryStateFromSearch('?slide=99')).toEqual(INITIAL_STORY_STATE);
+    const s15 = getInitialStoryStateFromSearch('?slide=15');
+    expect(s15.currentIndex).toBe(14);
+    expect(s15.hasStarted).toBe(true);
+    expect(s15.isManualPaused).toBe(true);
   });
 });
 

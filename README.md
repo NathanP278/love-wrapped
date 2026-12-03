@@ -4,7 +4,7 @@ A mobile-first, Spotify Wrapped style interactive anniversary and relationship r
 
 Turn your favorite photos, shared songs, food spots, inside-joke eras, and milestone stats into a swipeable 15-slide story experience with smooth crossfading music and collectible PNG share cards.
 
-> **Live Demo:** [Open Love Wrapped Demo](https://love-wrapped.vercel.app) *(featuring fictional demo couple Maya & Leo)*
+> **Live Demo:** [https://love-wrapped-gray.vercel.app](https://love-wrapped-gray.vercel.app) *(featuring fictional demo couple Maya & Leo)*
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FNathanP278%2Flove-wrapped)
 
